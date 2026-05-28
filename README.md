@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gran Park Estacionamento
 
-## Getting Started
+Site institucional (landing page) para o Gran Park Estacionamento e Lava-Jato, localizado na Rua da Concordia, 610-A, Sao Jose, Recife/PE.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS v4
+- shadcn/ui (Button, Dialog, Accordion, Card)
+- lucide-react para icones
+- Deploy: Vercel
+
+## Como rodar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build de producao
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deploy na Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Faca push do repositorio para o GitHub.
+2. Acesse [vercel.com](https://vercel.com) e importe o repositorio.
+3. Configure as variaveis de ambiente (veja `.env.local`).
+4. Clique em "Deploy".
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Variaveis de ambiente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copie `.env.local.example` ou crie `.env.local` com:
 
-## Deploy on Vercel
+```
+NEXT_PUBLIC_WHATSAPP_NUMBER=558132249237
+NEXT_PUBLIC_PHONE_DISPLAY=(81) 3224-9237
+NEXT_PUBLIC_INSTAGRAM_URL=https://www.instagram.com/granpark.estacionamento
+NEXT_PUBLIC_ADDRESS_STREET=Rua da Concordia, 610-A
+NEXT_PUBLIC_ADDRESS_NEIGHBORHOOD=Sao Jose
+NEXT_PUBLIC_ADDRESS_CITY=Recife
+NEXT_PUBLIC_ADDRESS_STATE=PE
+NEXT_PUBLIC_ADDRESS_POSTAL=50020-050
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Imagens necessarias
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Coloque as imagens na pasta `public/`:
+
+| Arquivo | Dimensao sugerida | Descricao |
+|---|---|---|
+| `hero.jpg` | 1920x1080 | Foto principal (fachada ou area interna) |
+| `og.png` | 1200x630 | Imagem para redes sociais |
+| `galeria/01.jpg` a `galeria/08.jpg` | 1200x900 | Fotos do local, vagas, lavagem |
+| `favicon.ico` | 32x32 | Icone do navegador |
+
+## Estrutura do projeto
+
+```
+app/
+  layout.tsx       # Layout raiz com fontes, SEO e JSON-LD
+  page.tsx          # Pagina principal
+  globals.css       # Estilos globais e tema
+  robots.ts         # Configuracao de robots.txt
+  sitemap.ts        # Sitemap automatico
+components/
+  sections/         # Secoes da landing page
+  ui/               # Componentes shadcn/ui
+data/               # Dados editaveis (servicos, precos, horarios, etc.)
+lib/                # Helpers (whatsapp, useInView)
+public/             # Imagens e assets estaticos
+```
